@@ -1,5 +1,6 @@
+import { createMetadata } from '@/seo/metadata';
 import Link from 'next/link';
-export const metadata = { title: 'Freight & Logistics Services | LynkToday', description: 'Explore import customs clearance, export customs clearance, trade documentation, air freight, sea freight and inland transportation support.' };
+export const metadata = createMetadata({ title: 'Freight & Logistics Services | LynkToday', description: 'Explore import customs clearance, export customs clearance, trade documentation, air freight, sea freight and inland transportation support.', path: '/services' });
 const services = [
 ['Import Customs Clearance','Support with import clearance coordination and documentation.','/import-customs-clearance'],
 ['Export Customs Clearance','Export documentation and customs clearance coordination.','/export-customs-clearance'],
