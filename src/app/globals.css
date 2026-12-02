@@ -132,3 +132,22 @@ main{width:100%}
 .sitemapList{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;list-style:none}.sitemapList a{color:#3B5B7A;font-size:14px;font-weight:650}
 @media(max-width:900px){.homeHeroInner{grid-template-columns:1fr;padding:55px 28px 40px;gap:35px}.homeHeroArt{min-height:330px}.heroBottomBand{padding:18px 28px}.serviceGrid{grid-template-columns:repeat(2,1fr)}.whySection{grid-template-columns:1fr}.whyVisual{min-height:300px}.whyCopy{max-width:none;padding:55px 35px}.footerMain{grid-template-columns:repeat(2,1fr);gap:35px}.formSection{grid-template-columns:1fr;gap:28px}.formIntro{position:static}.serviceHero{grid-template-columns:1fr;padding:55px 28px}.serviceHeroVisual{min-height:280px}.homeCta,.serviceCta{padding:45px 30px}}
 @media(max-width:600px){.homeHeroInner{padding:42px 20px 30px}.homeHero h1{font-size:40px;letter-spacing:-1.7px}.homeHeroCopy>p{font-size:15px}.homeHeroArt{min-height:260px}.containerStack{bottom:80px;height:130px}.shipShape{bottom:55px}.heroTrustLine{margin-top:28px}.heroBottomBand{grid-template-columns:1fr;gap:12px;padding:18px 20px}.heroBottomBand div{padding:0;border:0}.contentSection{padding:60px 20px}.sectionHeading{align-items:flex-start;flex-direction:column}.serviceGrid,.resourceGrid{grid-template-columns:1fr}.serviceCard{min-height:auto}.serviceCard p{min-height:0}.whyVisual{min-height:250px}.whyCopy{padding:45px 22px}.homeCta,.serviceCta{align-items:flex-start;flex-direction:column;padding:42px 22px}.footerMain{grid-template-columns:1fr 1fr;padding:45px 22px;gap:30px 18px}.footerBottom{align-items:flex-start;flex-direction:column;padding:20px 22px}.pageIntro{padding:55px 20px 45px}.pageIntro h1{font-size:36px}.pageIntro p{font-size:14px}.serviceHero{padding:45px 20px;gap:30px}.serviceHero h1{font-size:37px}.serviceHeroVisual{min-height:230px}.servicePointGrid{grid-template-columns:1fr}.formSection{padding:45px 15px 65px}.enquiryForm{padding:20px 16px}.formGrid{grid-template-columns:1fr;gap:15px}.formFull{grid-column:auto}.contactCards{grid-template-columns:1fr;padding:45px 20px 70px}.sitemapList{grid-template-columns:1fr}}
+
+.hsSearchForm{max-width:900px;margin:0 auto 35px;padding:22px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+.hsSearchForm>label{display:block;margin-bottom:10px;color:#40566b;font-size:13px;font-weight:800}
+.hsSearchForm>div{display:flex;gap:10px}
+.hsSearchForm input{flex:1;min-width:0;min-height:50px;padding:0 14px;border:1px solid #d7e0e8;border-radius:7px;background:#fff;outline:0;color:#263e53}
+.hsSearchForm input:focus{border-color:#3B5B7A;box-shadow:0 0 0 3px rgba(59,91,122,.1)}
+.hsClear{margin-top:12px;color:#3B5B7A;font-size:12px;font-weight:700}
+.hsResultsHeading{max-width:900px;margin:0 auto 15px;display:flex;justify-content:space-between;color:#40566b;font-size:13px}
+.hsResultsHeading span{color:#94a3b8}
+.hsResultsList{max-width:900px;margin:auto;display:grid;gap:10px}
+.hsResultCard{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 20px;border:1px solid #e2e8f0;border-radius:8px;background:#fff}
+.hsResultCard strong{color:#3B5B7A;font-size:15px}.hsResultCard p{margin:7px 0;color:#526579;font-size:13px;line-height:1.6}.hsResultCard small{color:#94a3b8;font-size:11px}
+.hsResultCard>a{color:#3B5B7A;font-size:12px;font-weight:800;white-space:nowrap}
+.hsState{max-width:900px;margin:35px auto;padding:35px;text-align:center;border:1px solid #e2e8f0;border-radius:9px;color:#64748b}
+.hsState h2{margin-bottom:8px;color:#29445b}.hsState button{margin-top:15px;color:#3B5B7A;font-weight:800}
+.hsPagination{max-width:900px;margin:20px auto;display:flex;align-items:center;justify-content:center;gap:20px;color:#64748b;font-size:12px}
+.hsPagination button{padding:10px 14px;border:1px solid #dce4eb;border-radius:6px;color:#3B5B7A;font-weight:700}.hsPagination button:disabled{opacity:.4}
+.hsDisclaimer{max-width:900px;margin:32px auto 0;padding:15px;border-left:3px solid #f97316;background:#fff8f1;color:#775a42;font-size:12px;line-height:1.7}
+@media(max-width:600px){.hsSearchForm{padding:16px}.hsSearchForm>div{flex-direction:column}.hsResultCard{align-items:flex-start;flex-direction:column;gap:12px}.hsPagination{gap:9px}.hsPagination button{padding:9px}}
