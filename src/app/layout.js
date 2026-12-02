@@ -1,46 +1,17 @@
 import '@/app/globals.css';
-
 import ClientLayout from './ClientLayout';
-
 import { createMetadata } from '@/seo/metadata';
 
-
-// ======================================================
-// GLOBAL SEO METADATA
-// ======================================================
-
 export const metadata = createMetadata({
-    title: 'Global Trade & Logistics Network',
-
-    description:
-        'LynkToday is a professional network for global trade, logistics, freight forwarding, customs, shipping, supply chain and international business professionals.',
-
+    title: 'Freight Forwarding, Customs Clearance & Global Logistics',
+    description: 'LynkToday Freight & Logistics supports import customs clearance, export customs clearance, trade documentation, air freight, sea freight and inland transportation for businesses moving goods across borders.',
     path: '/'
 });
 
-
-// ======================================================
-// ROOT LAYOUT
-// ======================================================
-
-export default function RootLayout({
-    children
-}) {
-
+export default function RootLayout({ children }) {
     return (
-
         <html lang="en">
-
-            <body>
-
-                <ClientLayout>
-                    {children}
-                </ClientLayout>
-
-            </body>
-
+            <body><ClientLayout>{children}</ClientLayout></body>
         </html>
-
     );
-
 }
