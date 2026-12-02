@@ -2,12 +2,12 @@ import { createMetadata } from '@/seo/metadata';
 
 const API_BASE_URL =
     process.env.NEXT_PUBLIC_API_URL ||
-    'http://localhost:5001/api/v1';
+    'https://lynktoday-backend.onrender.com/api/v1';
 
 async function getHSCode(id) {
     try {
         const response = await fetch(
-            `${API_BASE_URL}/hs-codes/id/${encodeURIComponent(id)}`,
+            `${API_BASE_URL}/hs-codes/code/${encodeURIComponent(id)}`,
             {
                 headers: {
                     'Content-Type': 'application/json'
