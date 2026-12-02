@@ -27,7 +27,9 @@ const excludedExactRoutes = new Set([
     '/documentation/my-documents',
     '/hs-codes/create',
     '/hs-codes/edit',
-    '/news'
+    '/news',
+    '/trade-requirements',
+    '/logistics-operations-support'
 ]);
 
 const excludedPrefixes = [
@@ -42,7 +44,9 @@ const excludedPrefixes = [
     '/documentation/create',
     '/documentation/my-documents',
     '/hs-codes/create',
-    '/hs-codes/edit'
+    '/hs-codes/edit',
+    '/trade-requirements',
+    '/logistics-operations-support'
 ];
 
 const explicitlyPublicSettingsRoutes = new Set([
