@@ -1,6 +1,5 @@
 import '@/app/globals.css';
 import ClientLayout from './ClientLayout';
-import SiteFooter from '@/components/marketing/SiteFooter';
 import { createMetadata } from '@/seo/metadata';
 
 export const metadata = createMetadata({
@@ -27,7 +26,6 @@ export default function RootLayout({ children }) {
                     }}
                 />
                 <ClientLayout>{children}</ClientLayout>
-                <SiteFooter />
             </body>
         </html>
     );
