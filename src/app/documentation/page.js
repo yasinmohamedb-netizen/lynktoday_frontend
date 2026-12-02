@@ -51,10 +51,6 @@ export default function DocumentationPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    const user = null;
-
-
-
     const fetchDocuments = async () => {
         try {
             setLoading(true);
@@ -628,31 +624,7 @@ export default function DocumentationPage() {
                                             or category.
                                         </p>
 
-                                        {user && (
-                                            <div
-                                                className={
-                                                    styles.emptyActions
-                                                }
-                                            >
-                                                <Link
-                                                    href="/documentation/create"
-                                                    className={
-                                                        styles.actionButton
-                                                    }
-                                                >
-                                                    + Create Documentation
-                                                </Link>
-
-                                                <Link
-                                                    href="/hs-codes/create"
-                                                    className={
-                                                        styles.actionButton
-                                                    }
-                                                >
-                                                    + Create HS Code
-                                                </Link>
-                                            </div>
-                                        )}
+                                        
                                     </div>
                                 )}
 
@@ -840,57 +812,7 @@ export default function DocumentationPage() {
                     </section>
 
                     <aside className={styles.sidebar}>
-                        {user && (
-                            <div
-                                className={
-                                    styles.contributeCard
-                                }
-                            >
-                                <div
-                                    className={
-                                        styles.contributeIcon
-                                    }
-                                >
-                                    ✦
-                                </div>
-
-                                <h3>
-                                    Share your knowledge
-                                </h3>
-
-                                <p>
-                                    Help freight forwarding
-                                    and trade professionals
-                                    by sharing practical
-                                    knowledge.
-                                </p>
-
-                                <Link
-                                    href="/documentation/my-documents"
-                                    className={styles.sidebarButton}
-                                >
-                                    My Documents
-                                </Link>
-
-                                <Link
-                                    href="/documentation/create"
-                                    className={
-                                        styles.sidebarButton
-                                    }
-                                >
-                                    + Create Documentation
-                                </Link>
-
-                                <Link
-                                    href="/hs-codes/create"
-                                    className={
-                                        styles.sidebarButton
-                                    }
-                                >
-                                    + Create HS Code
-                                </Link>
-                            </div>
-                        )}
+                        
 
                         <div
                             className={
