@@ -51,30 +51,9 @@ export default function DocumentationPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    const [user, setUser] = useState(null);
+    const user = null;
 
-    useEffect(() => {
-        try {
-            const storedUser =
-                localStorage.getItem(
-                    'lynktoday_user'
-                );
 
-            if (!storedUser) {
-                setUser(null);
-                return;
-            }
-
-            setUser(JSON.parse(storedUser));
-        } catch (error) {
-            console.error(
-                'Failed to load user:',
-                error
-            );
-
-            setUser(null);
-        }
-    }, []);
 
     const fetchDocuments = async () => {
         try {
@@ -319,74 +298,7 @@ export default function DocumentationPage() {
     return (
         <main className={styles.page}>
             <div className={styles.container}>
-                <header className={styles.header}>
-                    <div className={styles.headerLeft}>
-                        <Link
-                            href="/"
-                            className={styles.logo}
-                        >
-                            Lynk<span>Today</span>
-                        </Link>
-
-                        <div className={styles.headerText}>
-                            <h1>
-                                Documentation
-                            </h1>
-
-                            <p>
-                                Trade, customs, shipping
-                                and logistics knowledge.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className={styles.headerActions}>
-                        <Link
-                            href="/"
-                            className={styles.headerButton}
-                        >
-                            Home
-                        </Link>
-
-                        <Link
-                            href="/hs-codes"
-                            className={styles.hsCodeButton}
-                        >
-                            HS Code
-                        </Link>
-
-                        {user && (
-                            <>
-                                <Link
-                                    href="/documentation/my-documents"
-                                    className={styles.myDocumentsButton}
-                                >
-                                    My Documents
-                                </Link>
-
-                                <Link
-                                    href="/documentation/create"
-                                    className={
-                                        styles.createButton
-                                    }
-                                >
-                                    <span>+</span>
-                                    Create Documentation
-                                </Link>
-
-                                <Link
-                                    href="/hs-codes/create"
-                                    className={
-                                        styles.createButton
-                                    }
-                                >
-                                    <span>+</span>
-                                    Create HS Code
-                                </Link>
-                            </>
-                        )}
-                    </div>
-                </header>
+       </header>
 
                 <div className={styles.layout}>
                     <section className={styles.main}>
