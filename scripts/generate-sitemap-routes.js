@@ -29,7 +29,8 @@ const excludedExactRoutes = new Set([
     '/hs-codes/edit',
     '/news',
     '/trade-requirements',
-    '/logistics-operations-support'
+    '/logistics-operations-support',
+    '/help'
 ]);
 
 const excludedPrefixes = [
@@ -46,14 +47,11 @@ const excludedPrefixes = [
     '/hs-codes/create',
     '/hs-codes/edit',
     '/trade-requirements',
-    '/logistics-operations-support'
+    '/logistics-operations-support',
+    '/help'
 ];
 
-const explicitlyPublicSettingsRoutes = new Set([
-    '/settings/privacy-policy',
-    '/settings/privacy',
-    '/settings/terms'
-]);
+const explicitlyPublicSettingsRoutes = new Set([]);
 
 function walk(directory, segments = []) {
     const routes = [];
