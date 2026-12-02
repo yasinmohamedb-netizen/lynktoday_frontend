@@ -5,7 +5,7 @@ const siteUrl = (
 ).replace(/\/$/, '');
 
 const apiUrl = (
-    process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api/v1'
+    process.env.NEXT_PUBLIC_API_URL || 'https://lynktoday-backend.onrender.com/api/v1'
 ).replace(/\/$/, '');
 
 const PAGE_SIZE = 100;
