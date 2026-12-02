@@ -294,7 +294,11 @@ export default function DocumentationPage() {
     return (
         <main className={styles.page}>
             <div className={styles.container}>
-       </header>
+                <section className={styles.sectionIntro}>
+                    <span>LYNKTODAY TRADE RESOURCES</span>
+                    <h1>Documentation</h1>
+                    <p>Trade, customs, shipping and logistics knowledge.</p>
+                </section>
 
                 <div className={styles.layout}>
                     <section className={styles.main}>
