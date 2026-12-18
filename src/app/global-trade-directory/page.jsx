@@ -9,6 +9,7 @@ const countries = [
     { code: 'IN', label: '🇮🇳 India' },
     { code: 'US', label: '🇺🇸 United States' },
     { code: 'CN', label: '🇨🇳 China' },
+    { code: 'MY', label: '🇲🇾 Malaysia' },
 ];
 const categories = ['All categories', ...new Set(resources.map((item) => item.category))];
 
@@ -96,7 +97,7 @@ export default function GlobalTradeDirectoryPage() {
                     </div>
                     <div className={styles.heroStats}>
                         <div><strong>{resources.filter((item) => item.country === country).length}</strong><span>curated resources</span></div>
-                        <div><strong>{categories.length - 1}</strong><span>categories</span></div>
+                        <div><strong>{groupedCategories.length}</strong><span>categories</span></div>
                         <div><strong>{countries.find((item) => item.code === country)?.label.split(' ').slice(1).join(' ')}</strong><span>selected directory</span></div>
                     </div>
                 </div>
@@ -119,6 +120,25 @@ export default function GlobalTradeDirectoryPage() {
                     </div>
                     <span className={styles.resultCount}>{filteredResources.length} resources</span>
                 </div>
+
+                {country === 'MY' && (
+                    <section className={styles.countrySpotlight} aria-label="Malaysia trade quick links">
+                        <div className={styles.countrySpotlightHeader}>
+                            <span className={styles.sectionEyebrow}>MALAYSIA TRADE QUICK START</span>
+                            <h2>Start with the official sources</h2>
+                            <p>Use these core portals for customs procedures, tariff and regulatory research, buyer discovery, company checks and trade statistics.</p>
+                        </div>
+                        <div className={styles.countryQuickLinks}>
+                            <a href="https://www.customs.gov.my/en/business/import-export/import/import-procedure" target="_blank" rel="noopener noreferrer">Import procedures <span>↗</span></a>
+                            <a href="https://www.customs.gov.my/en/business/import-export/export/export-procedure" target="_blank" rel="noopener noreferrer">Export procedures <span>↗</span></a>
+                            <a href="https://www.customs.gov.my/en/business/facilitation/malaysia-national-trade-repository-mntr" target="_blank" rel="noopener noreferrer">Tariffs &amp; trade rules (MNTR) <span>↗</span></a>
+                            <a href="https://www.matrade.gov.my/en/faq" target="_blank" rel="noopener noreferrer">MATRADE buyer leads <span>↗</span></a>
+                            <a href="https://www.ssm-einfo.my/" target="_blank" rel="noopener noreferrer">Verify a Malaysian company <span>↗</span></a>
+                            <a href="https://metsonline.dosm.gov.my/" target="_blank" rel="noopener noreferrer">Trade statistics <span>↗</span></a>
+                        </div>
+                        <p className={styles.countrySpotlightNote}>Buyer-data note: MATRADE LEADS is a route for eligible Malaysian exporters to find foreign buyers. SSM verifies company records; neither source alone proves that a company currently imports a particular product.</p>
+                    </section>
+                )}
 
                 <div className={styles.categoryGrid}>
                     {groupedCategories.map((item) => (
@@ -160,6 +180,8 @@ export default function GlobalTradeDirectoryPage() {
                                 <p className={styles.resourceFullName}>{resource.fullName}</p>
                                 <p className={styles.resourceDescription}>{resource.description}</p>
                                 <div className={styles.audience}><strong>Useful for:</strong> {resource.audience}</div>
+                                {resource.accessNote && <div className={styles.accessNote}><strong>Access / data note:</strong> {resource.accessNote}</div>}
+                                {resource.sourceUpdated && <div className={styles.sourceUpdated}>Official page last updated: {resource.sourceUpdated}</div>}
                                 <a href={resource.url} target="_blank" rel="noopener noreferrer" className={styles.visitLink}>
                                     Visit official website <span aria-hidden="true">↗</span>
                                 </a>
@@ -193,6 +215,12 @@ export default function GlobalTradeDirectoryPage() {
 
 function getCategoryIcon(category) {
     if (category.includes('Customs')) return '⚓';
+    if (category.includes('Buyer') || category.includes('Trade Promotion')) return '↗';
+    if (category.includes('Company')) return '▣';
+    if (category.includes('Update')) return '◷';
+    if (category.includes('Statistics')) return '▥';
+    if (category.includes('Permit')) return '✓';
+    if (category.includes('Tariff')) return '▤';
     if (category.includes('Import')) return '⇄';
     if (category.includes('Product')) return '✓';
     if (category.includes('Ports')) return '🚢';
