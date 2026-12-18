@@ -6,10 +6,66 @@ import resources from '@/data/globalTradeDirectory.json';
 import styles from './global-trade-directory.module.css';
 
 const countries = [
-    { code: 'IN', label: '🇮🇳 India' },
-    { code: 'US', label: '🇺🇸 United States' },
-    { code: 'CN', label: '🇨🇳 China' },
-    { code: 'MY', label: '🇲🇾 Malaysia' },
+    {
+        "code": "IN",
+        "label": "🇮🇳 India"
+    },
+    {
+        "code": "US",
+        "label": "🇺🇸 United States"
+    },
+    {
+        "code": "CN",
+        "label": "🇨🇳 China"
+    },
+    {
+        "code": "MY",
+        "label": "🇲🇾 Malaysia"
+    },
+    {
+        "code": "AE",
+        "label": "🇦🇪 United Arab Emirates"
+    },
+    {
+        "code": "SG",
+        "label": "🇸🇬 Singapore"
+    },
+    {
+        "code": "SA",
+        "label": "🇸🇦 Saudi Arabia"
+    },
+    {
+        "code": "QA",
+        "label": "🇶🇦 Qatar"
+    },
+    {
+        "code": "OM",
+        "label": "🇴🇲 Oman"
+    },
+    {
+        "code": "KW",
+        "label": "🇰🇼 Kuwait"
+    },
+    {
+        "code": "BH",
+        "label": "🇧🇭 Bahrain"
+    },
+    {
+        "code": "GB",
+        "label": "🇬🇧 United Kingdom"
+    },
+    {
+        "code": "DE",
+        "label": "🇩🇪 Germany"
+    },
+    {
+        "code": "VN",
+        "label": "🇻🇳 Vietnam"
+    },
+    {
+        "code": "CA",
+        "label": "🇨🇦 Canada"
+    }
 ];
 const categories = ['All categories', ...new Set(resources.map((item) => item.category))];
 
@@ -36,6 +92,8 @@ export default function GlobalTradeDirectoryPage() {
             return resource.country === country && matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
         });
     }, [query, category, country]);
+
+    const featuredResources = resources.filter((resource) => resource.country === country && resource.featured);
 
     const groupedCategories = useMemo(() => {
         return categories.slice(1).map((item) => ({
@@ -121,22 +179,19 @@ export default function GlobalTradeDirectoryPage() {
                     <span className={styles.resultCount}>{filteredResources.length} resources</span>
                 </div>
 
-                {country === 'MY' && (
-                    <section className={styles.countrySpotlight} aria-label="Malaysia trade quick links">
+                {featuredResources.length > 0 && (
+                    <section className={styles.countrySpotlight} aria-label="Country trade quick links">
                         <div className={styles.countrySpotlightHeader}>
-                            <span className={styles.sectionEyebrow}>MALAYSIA TRADE QUICK START</span>
-                            <h2>Start with the official sources</h2>
-                            <p>Use these core portals for customs procedures, tariff and regulatory research, buyer discovery, company checks and trade statistics.</p>
+                            <span className={styles.sectionEyebrow}>{countries.find((item) => item.code === country)?.label.split(' ').slice(1).join(' ').toUpperCase()} TRADE QUICK START</span>
+                            <h2>Start with the key official sources</h2>
+                            <p>Quick access to the most useful customs, tariff, company-verification, buyer-discovery and trade-data resources for this market.</p>
                         </div>
                         <div className={styles.countryQuickLinks}>
-                            <a href="https://www.customs.gov.my/en/business/import-export/import/import-procedure" target="_blank" rel="noopener noreferrer">Import procedures <span>↗</span></a>
-                            <a href="https://www.customs.gov.my/en/business/import-export/export/export-procedure" target="_blank" rel="noopener noreferrer">Export procedures <span>↗</span></a>
-                            <a href="https://www.customs.gov.my/en/business/facilitation/malaysia-national-trade-repository-mntr" target="_blank" rel="noopener noreferrer">Tariffs &amp; trade rules (MNTR) <span>↗</span></a>
-                            <a href="https://www.matrade.gov.my/en/faq" target="_blank" rel="noopener noreferrer">MATRADE buyer leads <span>↗</span></a>
-                            <a href="https://www.ssm-einfo.my/" target="_blank" rel="noopener noreferrer">Verify a Malaysian company <span>↗</span></a>
-                            <a href="https://metsonline.dosm.gov.my/" target="_blank" rel="noopener noreferrer">Trade statistics <span>↗</span></a>
+                            {featuredResources.slice(0, 6).map((resource) => (
+                                <a key={resource.id} href={resource.url} target="_blank" rel="noopener noreferrer">{resource.name} <span>↗</span></a>
+                            ))}
                         </div>
-                        <p className={styles.countrySpotlightNote}>Buyer-data note: MATRADE LEADS is a route for eligible Malaysian exporters to find foreign buyers. SSM verifies company records; neither source alone proves that a company currently imports a particular product.</p>
+                        <p className={styles.countrySpotlightNote}>Data note: trade statistics are often aggregated and do not identify named buyers. Company registers verify legal entities, not product-specific purchasing activity. Check each source's coverage, access terms and latest publication date.</p>
                     </section>
                 )}
 
