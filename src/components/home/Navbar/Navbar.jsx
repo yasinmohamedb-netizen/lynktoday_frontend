@@ -7,12 +7,12 @@ import styles from './Navbar.module.css';
 
 const links = [
     { href: '/', label: 'Home' },
-    { href: '/services', label: 'Services' },
-    { href: '/documentation', label: 'Documentation' },
-    { href: '/hs-codes', label: 'HS Codes' },
-    { href: '/global-trade-directory', label: 'Trade Directory' },
-    { href: '/post-your-query', label: 'Post Your Query' },
-    { href: '/contact', label: 'Contact Us' }
+    { href: '/export-solutions', label: 'Export Solutions' },
+    { href: '/product-sourcing', label: 'Source from India' },
+    { href: '/import-sourcing', label: 'Import Sourcing' },
+    { href: '/services', label: 'Logistics' },
+    { href: '/documentation', label: 'Trade Resources' },
+    { href: '/contact', label: 'Contact' }
 ];
 
 export default function Navbar() {
@@ -22,9 +22,9 @@ export default function Navbar() {
     return (
         <header className={styles.navbar}>
             <div className={styles.navbarInner}>
-                <Link href="/" className={styles.logo} aria-label="LynkToday Freight and Logistics home" onClick={() => setMenuOpen(false)}>
+                <Link href="/" className={styles.logo} aria-label="LynkToday global trade and export solutions home" onClick={() => setMenuOpen(false)}>
                     <span className={styles.logoMain}>Lynk</span><span className={styles.logoAccent}>Today</span>
-                    <small>FREIGHT &amp; LOGISTICS</small>
+                    <small>EXPORT &amp; TRADE SOLUTIONS</small>
                 </Link>
                 <button className={styles.menuToggle} type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>
                     <span></span><span></span><span></span>
@@ -35,7 +35,7 @@ export default function Navbar() {
                             {link.label}
                         </Link>
                     ))}
-                    <Link href="/request-a-quote" onClick={() => setMenuOpen(false)} className={styles.quoteButton}>Request a Quote <span aria-hidden="true">↗</span></Link>
+                    <Link href="/contact" onClick={() => setMenuOpen(false)} className={styles.quoteButton}>Discuss Export <span aria-hidden="true">↗</span></Link>
                 </nav>
             </div>
         </header>

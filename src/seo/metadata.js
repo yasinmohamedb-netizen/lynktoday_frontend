@@ -11,7 +11,21 @@ export function createMetadata({ title, description, path = '/', image, noIndex 
         title: finalTitle,
         description: finalDescription,
         applicationName: SITE_NAME,
-        keywords: ['freight forwarding', 'import customs clearance', 'export customs clearance', 'import export documentation', 'air freight', 'sea freight', 'inland transportation', 'global logistics', 'India freight forwarder'],
+        keywords: [
+            'export sourcing India',
+            'Indian manufacturers for export',
+            'find international buyers for Indian products',
+            'Indian product suppliers',
+            'source products from India',
+            'export market development',
+            'export business support India',
+            'import sourcing India',
+            'international trade coordination',
+            'freight forwarding coordination',
+            'export logistics India',
+            'trade documentation',
+            'HS code India'
+        ],
         alternates: { canonical: canonicalUrl },
         robots: noIndex ? { index: false, follow: true } : {
             index: true,
