@@ -1,42 +1,89 @@
 import Link from 'next/link';
+import styles from './trade-pages.module.css';
 
-const services = [
-    { title: 'Import Customs Clearance', text: 'Support with import clearance coordination, document preparation and shipment release processes.', href: '/import-customs-clearance', icon: '⇢' },
-    { title: 'Export Customs Clearance', text: 'Practical export documentation and customs clearance coordination for outbound cargo.', href: '/export-customs-clearance', icon: '⇠' },
-    { title: 'Import & Export Documentation', text: 'Guidance with the trade documents and information commonly needed for cross-border shipments.', href: '/documentation', icon: '▤' },
-    { title: 'Air Freight', text: 'Air cargo options and shipment coordination for time-sensitive international movement.', href: '/air-freight', icon: '✈' },
-    { title: 'Sea Freight', text: 'Ocean freight coordination for containerised and other international cargo movements.', href: '/sea-freight', icon: '⚓' },
-    { title: 'Inland Transportation', text: 'Road transport coordination connecting ports, airports, warehouses and delivery locations.', href: '/inland-transportation', icon: '▰' }
+const exportServices = [
+    { number: '01', title: 'International buyer identification', text: 'Research and identify potential importers, distributors and wholesale buyers for Indian products.' },
+    { number: '02', title: 'Export market development', text: 'Explore suitable overseas markets and build a practical route to introduce your products.' },
+    { number: '03', title: 'Indian manufacturer sourcing', text: 'Identify manufacturers and suppliers whose products and capabilities match buyer requirements.' },
+    { number: '04', title: 'Export coordination', text: 'Coordinate quotations, commercial introductions, shipment information and logistics handovers.' }
 ];
+
+const industries = ['Agricultural & food products', 'Spices & natural ingredients', 'Textiles & garments', 'Rubber & plastic products', 'Engineering components', 'Industrial materials'];
 
 export default function HomePage() {
     return (
-        <main>
-            <section className="homeHero">
-                <div className="homeHeroInner">
-                    <div className="homeHeroCopy">
-                        <span className="eyebrow heroEyebrow">FREIGHT FORWARDING · CUSTOMS · GLOBAL TRADE</span>
-                        <h1>Your Global Trade.<br /><em>Our Logistics Expertise.</em></h1>
-                        <p>Reliable coordination for import, export and freight movements — from customs documentation to air, sea and inland transportation.</p>
-                        <div className="heroActions"><Link href="/request-a-quote" className="primaryButton">Request a Freight Quote <span>→</span></Link><Link href="/services" className="heroSecondary">Explore Our Services <span>↗</span></Link></div>
-                        <div className="heroTrustLine"><span>IMPORT &amp; EXPORT</span><i></i><span>CUSTOMS DOCUMENTATION</span><i></i><span>FREIGHT COORDINATION</span></div>
+        <main className={styles.page}>
+            <section className={styles.hero}>
+                <div className={styles.heroImage} aria-hidden="true" />
+                <div className={styles.heroInner}>
+                    <div className={styles.heroCopy}>
+                        <span className={styles.eyebrow}>INDIA EXPORT SOURCING · GLOBAL TRADE</span>
+                        <h1>Take your products beyond <em>borders.</em></h1>
+                        <p className={styles.heroLead}>We help Indian manufacturers connect with international buyers, explore export markets and coordinate the steps from product sourcing to shipment.</p>
+                        <div className={styles.actions}>
+                            <Link href="/export-solutions" className={styles.primaryButton}>Explore export solutions <span>→</span></Link>
+                            <Link href="/contact" className={styles.secondaryButton}>Talk to our trade team ↗</Link>
+                        </div>
+                        <div className={styles.heroNote}><span>EXPORT-LED APPROACH</span><i /> <span>INDIA-FOCUSED SOURCING</span><i /> <span>TRADE & LOGISTICS COORDINATION</span></div>
                     </div>
-                    <div className="homeHeroArt" aria-label="Cargo containers and global shipping illustration" role="img">
-                        <div className="artSky"></div><div className="artSun"></div><div className="artRoute routeA"></div><div className="artRoute routeB"></div>
-                        <div className="containerStack"><span></span><span></span><span></span><span></span></div>
-                        <div className="shipShape"><div className="shipDeck"></div><div className="shipHull"></div></div>
-                        <div className="artCaption"><b>CONNECTED LOGISTICS</b><small>Moving trade with clarity</small></div>
-                    </div>
+                    <aside className={styles.heroPanel}>
+                        <span className={styles.panelKicker}>START A CONVERSATION</span>
+                        <h2>What are you looking to do?</h2>
+                        <Link href="/export-solutions" className={styles.panelLink}><span><b>I'm an Indian manufacturer</b><small>Find international buyers for my products</small></span><strong>↗</strong></Link>
+                        <Link href="/product-sourcing" className={styles.panelLink}><span><b>I'm an international buyer</b><small>Source products from Indian suppliers</small></span><strong>↗</strong></Link>
+                        <Link href="/import-sourcing" className={styles.panelLink}><span><b>I need to source from overseas</b><small>Discuss an import sourcing requirement</small></span><strong>↗</strong></Link>
+                        <p>No account or supplier registration required. Share your requirement directly with our team.</p>
+                    </aside>
                 </div>
-                <div className="heroBottomBand"><div><strong>01</strong><span>Customs clearance support</span></div><div><strong>02</strong><span>Freight movement coordination</span></div><div><strong>03</strong><span>Trade documentation assistance</span></div></div>
             </section>
-            <section className="contentSection servicesSection" id="services">
-                <div className="sectionHeading"><div><span className="eyebrow">WHAT WE DO</span><h2>Logistics services built around your trade</h2><p>Practical support across key stages of the import and export journey.</p></div><Link className="textButton" href="/services">View all services <span>→</span></Link></div>
-                <div className="serviceGrid">{services.map((service, index) => <article className={index < 2 ? 'serviceCard serviceCardPriority' : 'serviceCard'} key={service.title}><div className="serviceCardTop"><span className="serviceIcon">{service.icon}</span><span className="serviceNumber">0{index + 1}</span></div><h3>{service.title}</h3><p>{service.text}</p><Link href={service.href}>Explore service <span>→</span></Link></article>)}</div>
+
+            <section className={styles.proofStrip} aria-label="LynkToday services">
+                <div><b>01</b><span>Find overseas buyers</span></div>
+                <div><b>02</b><span>Connect with Indian suppliers</span></div>
+                <div><b>03</b><span>Coordinate export requirements</span></div>
             </section>
-            <section className="whySection"><div className="whyVisual"><div className="whyVisualBadge">LYNKTODAY<br /><b>FREIGHT &amp; LOGISTICS</b></div><div className="whyVisualLine"></div></div><div className="whyCopy"><span className="eyebrow">A CLEARER WAY TO MOVE TRADE</span><h2>One coordinated approach to your logistics requirements.</h2><p>International shipments involve multiple documents, stakeholders and handovers. LynkToday brings a practical, communication-led approach to coordinating the details that keep trade moving.</p><ul><li>Clear communication at each stage</li><li>Documentation-focused coordination</li><li>Import, export and freight support in one place</li><li>Solutions shaped around your shipment requirements</li></ul><Link href="/about" className="textButton">Know more about LynkToday <span>→</span></Link></div></section>
-            <section className="contentSection resourcesSection"><div className="sectionHeading"><div><span className="eyebrow">TRADE KNOWLEDGE &amp; RESOURCES</span><h2>Useful tools for informed trade decisions</h2><p>Explore practical information and official resources for your import and export work.</p></div></div><div className="resourceGrid"><Link href="/documentation" className="resourceCard"><span>01 / KNOWLEDGE</span><h3>Documentation</h3><p>Explore trade and logistics documents, processes and guidance.</p><b>Explore documentation ↗</b></Link><Link href="/hs-codes" className="resourceCard"><span>02 / CLASSIFICATION</span><h3>HS Codes</h3><p>Search the HS Code information available in the LynkToday directory.</p><b>Search HS Codes ↗</b></Link><Link href="/global-trade-directory" className="resourceCard"><span>03 / DIRECTORY</span><h3>Trade Directory</h3><p>Find useful customs, import-export and government trade resources.</p><b>Browse directory ↗</b></Link></div></section>
-            <section className="homeCta"><div><span className="eyebrow lightEyebrow">LET’S TALK ABOUT YOUR SHIPMENT</span><h2>Have an import, export or freight requirement?</h2><p>Send us your shipment details. We’ll review your enquiry and get back to you.</p></div><div className="ctaActions"><Link href="/request-a-quote" className="lightButton">Request a Freight Quote →</Link><Link href="/post-your-query" className="ctaTextLink">Post a general query</Link></div></section>
+
+            <section className={styles.section} id="export-solutions">
+                <div className={styles.sectionHeading}>
+                    <div><span className={styles.eyebrow}>OUR CORE FOCUS</span><h2>Export support built around your business.</h2><p>Getting an export enquiry is only the beginning. We help organise the sourcing and business-development work that moves an opportunity forward.</p></div>
+                    <Link href="/export-solutions" className={styles.inlineLink}>Explore export solutions →</Link>
+                </div>
+                <div className={styles.serviceGrid}>
+                    {exportServices.map(item => <article className={styles.serviceCard} key={item.number}><span className={styles.serviceNumber}>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+                </div>
+            </section>
+
+            <section className={styles.processSection}>
+                <div className={styles.processIntro}><span className={styles.eyebrow}>HOW WE WORK</span><h2>From an export goal to a clear next step.</h2><p>Tell us what you manufacture or what you want to buy. We review the requirement and coordinate the next steps with relevant businesses and service partners.</p><Link href="/contact" className={styles.lightButton}>Discuss your requirement →</Link></div>
+                <div className={styles.processSteps}>
+                    {[
+                        ['01', 'Understand the requirement', 'We learn about your product, target market, quantity and commercial expectations.'],
+                        ['02', 'Research the opportunity', 'We identify potential buyers or suitable Indian manufacturers based on the requirement.'],
+                        ['03', 'Connect the businesses', 'We coordinate introductions, product information and quotation discussions.'],
+                        ['04', 'Coordinate the shipment', 'Where needed, we connect the transaction with suitable freight and logistics partners.']
+                    ].map(([number, title, text]) => <article key={number}><b>{number}</b><div><h3>{title}</h3><p>{text}</p></div></article>)}
+                </div>
+            </section>
+
+            <section className={styles.section}>
+                <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>INDUSTRIES WE CAN EXPLORE</span><h2>Connecting a range of Indian products with global demand.</h2><p>We assess each product and buyer requirement individually, including market fit, specifications and applicable export conditions.</p></div></div>
+                <div className={styles.industryGrid}>{industries.map((item, index) => <div className={styles.industryItem} key={item}><span>0{index + 1}</span><b>{item}</b><i>↗</i></div>)}</div>
+            </section>
+
+            <section className={styles.buyerSection}>
+                <div><span className={styles.eyebrow}>FOR INTERNATIONAL BUYERS</span><h2>Looking for products made in India?</h2><p>Share your product specifications, target quantity and destination. LynkToday can help identify relevant Indian suppliers and coordinate quotation discussions.</p><Link href="/product-sourcing" className={styles.primaryButton}>Source from India <span>→</span></Link></div>
+                <div className={styles.buyerVisual}><span>INDIA</span><b>PRODUCT SOURCING</b><small>Supplier discovery · Quotations · Coordination</small></div>
+            </section>
+
+            <section className={styles.importSection}>
+                <div><span className={styles.eyebrow}>ALSO SUPPORTING IMPORT REQUIREMENTS</span><h2>Need to source products from overseas?</h2><p>We also help Indian businesses explore overseas suppliers and coordinate import-related sourcing and logistics requirements.</p></div>
+                <Link href="/import-sourcing" className={styles.outlineButton}>Explore import sourcing →</Link>
+            </section>
+
+            <section className={styles.finalCta}>
+                <div><span className={styles.eyebrow}>LET'S DISCUSS YOUR NEXT TRADE OPPORTUNITY</span><h2>Have a product to export or a sourcing requirement?</h2><p>Tell us what you need. Our team will review your enquiry and get in touch.</p></div>
+                <div className={styles.finalActions}><Link href="/contact" className={styles.lightButton}>Contact LynkToday →</Link><a href="mailto:lynktodayinfo@gmail.com">lynktodayinfo@gmail.com</a></div>
+            </section>
         </main>
     );
 }
