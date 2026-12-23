@@ -4,8 +4,43 @@ import { useState } from 'react';
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'https://lynktoday-backend.onrender.com/api/v1').replace(/\/$/, '');
 
+const SERVICE_OPTIONS = {
+    import: [
+        'Import sourcing from overseas',
+        'Overseas supplier identification',
+        'Import product and supplier research',
+        'Import documentation and logistics coordination'
+    ],
+    export: [
+        'Find international buyers for my products',
+        'Export market research and development',
+        'Export coordination',
+        'Export documentation support'
+    ],
+    'product-sourcing': [
+        'Source products from India',
+        'Indian manufacturer identification',
+        'Supplier quotation coordination'
+    ]
+};
+
+const ENQUIRER_OPTIONS = {
+    import: ['Indian importer', 'Indian manufacturer / business', 'Distributor / wholesaler', 'Other business'],
+    export: ['Indian manufacturer / exporter', 'Indian supplier', 'Distributor / wholesaler', 'Other business'],
+    'product-sourcing': ['International buyer / importer', 'Overseas distributor / wholesaler', 'Other business']
+};
+
+const FORM_LABELS = {
+    import: { category: 'Import Sourcing Enquiry', service: 'Import sourcing from overseas' },
+    export: { category: 'Export Services Enquiry', service: 'Find international buyers for my products' },
+    'product-sourcing': { category: 'Product Sourcing from India Enquiry', service: 'Source products from India' }
+};
+
 export default function EnquiryForm({ variant = 'query' }) {
-    const isQuote = variant === 'quote';
+    const isQuote = variant !== 'query';
+    const scopedOptions = SERVICE_OPTIONS[variant] || [];
+    const enquirerOptions = ENQUIRER_OPTIONS[variant] || [];
+    const formLabels = FORM_LABELS[variant];
     const [status, setStatus] = useState({ loading: false, error: '', success: '' });
 
     async function handleSubmit(event) {
@@ -13,7 +48,7 @@ export default function EnquiryForm({ variant = 'query' }) {
         const form = event.currentTarget;
         const data = new FormData(form);
         const payload = Object.fromEntries(data.entries());
-        payload.category = isQuote ? 'Trade & Sourcing Enquiry' : (payload.category || 'General Trade & Logistics Query');
+        payload.category = formLabels?.category || (payload.category || 'General Trade & Logistics Query');
         setStatus({ loading: true, error: '', success: '' });
 
         try {
@@ -39,8 +74,8 @@ export default function EnquiryForm({ variant = 'query' }) {
                 <label>Email address *<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@company.com" /></label>
                 <label>Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="+91" /></label>
                 {isQuote ? <>
-                    <label>How can we help? *<select name="service" required defaultValue=""><option value="" disabled>Select your requirement</option><option>Find international buyers for my products</option><option>Export market research and development</option><option>Source products from India</option><option>Import sourcing from overseas</option><option>Export coordination</option><option>Freight and logistics coordination</option><option>Trade documentation support</option></select></label>
-                    <label>I'm enquiring as<select name="enquirerType" defaultValue=""><option value="">Select one</option><option>Indian manufacturer / exporter</option><option>International buyer / importer</option><option>Indian importer</option><option>Distributor / wholesaler</option><option>Other business</option></select></label>
+                    <label>How can we help? *<select name="service" required defaultValue={formLabels?.service || ''}><option value="" disabled>Select your requirement</option>{scopedOptions.map(option => <option key={option}>{option}</option>)}</select></label>
+                    <label>I'm enquiring as<select name="enquirerType" defaultValue=""><option value="">Select one</option>{enquirerOptions.map(option => <option key={option}>{option}</option>)}</select></label>
                     <label>Product / commodity<input name="cargoDescription" maxLength={1500} placeholder="What product are you dealing with?" /></label>
                     <label>Required quantity<input name="quantity" maxLength={180} placeholder="Approximate quantity or volume" /></label>
                     <label>Origin / supplier location<input name="origin" maxLength={180} placeholder="City or country" /></label>
