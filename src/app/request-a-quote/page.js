@@ -1,4 +1,18 @@
 import { createMetadata } from '@/seo/metadata';
 import EnquiryForm from '@/components/marketing/EnquiryForm';
-export const metadata = createMetadata({ title: 'Request a Freight Quote', description: 'Request a freight quote from LynkToday Freight & Logistics for import, export, air freight, sea freight and inland transportation requirements.', path: '/request-a-quote' });
-export default function RequestQuotePage(){return <main className="marketingPage"><section className="pageIntro"><span className="eyebrow">SHIPMENT ENQUIRY</span><h1>Request a Freight Quote</h1><p>Share your shipment details so we can understand your requirement and respond with the next steps.</p></section><section className="formSection"><div className="formIntro"><span className="eyebrow">TELL US ABOUT YOUR CARGO</span><h2>Let’s plan your shipment</h2><p>Fields marked with * are required. The more detail you provide, the better we can understand your request.</p><div className="contactAside"><b>Prefer email?</b><a href="mailto:lynktodayinfo@gmail.com">lynktodayinfo@gmail.com</a></div></div><EnquiryForm variant="quote" /></section></main>}
+
+export const metadata = createMetadata({
+    title: 'Submit an Export, Import or Sourcing Enquiry',
+    description: 'Contact LynkToday with your export, product sourcing, import sourcing or trade logistics requirement. No registration is required.',
+    path: '/request-a-quote'
+});
+
+export default function RequestQuotePage() {
+    return <main className="marketingPage">
+        <section className="pageIntro"><span className="eyebrow">DIRECT BUSINESS ENQUIRY</span><h1>Tell us about your trade requirement.</h1><p>Share a few details about your product, sourcing need or shipment. Our team will review your enquiry and contact you with the next steps.</p></section>
+        <section className="formSection">
+            <div className="formIntro"><span className="eyebrow">NO REGISTRATION REQUIRED</span><h2>Start with a conversation.</h2><p>Whether you manufacture in India, want to source from Indian suppliers or need help exploring overseas suppliers, send us your requirement.</p><div className="contactAside"><b>Prefer email?</b><a href="mailto:lynktodayinfo@gmail.com">lynktodayinfo@gmail.com</a></div></div>
+            <EnquiryForm variant="quote" />
+        </section>
+    </main>;
+}
