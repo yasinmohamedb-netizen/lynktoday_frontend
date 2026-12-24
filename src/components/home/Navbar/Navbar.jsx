@@ -10,6 +10,7 @@ const links = [
     { href: '/export-solutions', label: 'Export Solutions' },
     { href: '/product-sourcing', label: 'Source from India' },
     { href: '/import-sourcing', label: 'Import Sourcing' },
+    { href: '/global-trade-directory', label: 'Trade Directory' },
     { href: '/services', label: 'Logistics' },
     { href: '/documentation', label: 'Trade Resources' },
     { href: '/contact', label: 'Contact' }

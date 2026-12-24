@@ -10,6 +10,13 @@ const exportServices = [
 
 const industries = ['Agricultural & food products', 'Spices & natural ingredients', 'Textiles & garments', 'Rubber & plastic products', 'Engineering components', 'Industrial materials'];
 
+const directoryHighlights = [
+    { number: '01', title: 'Customs & clearance', text: 'Find official customs portals and shipment-related resources, including ICEGATE and CBIC.' },
+    { number: '02', title: 'Import, export & tariffs', text: 'Explore trade policy, tariff references and government export-support platforms.' },
+    { number: '03', title: 'Product compliance', text: 'Locate relevant standards, food-safety, plant-quarantine and export-inspection authorities.' },
+    { number: '04', title: 'Ports & shipping', text: 'Access official port, maritime and air-cargo information sources.' }
+];
+
 export default function HomePage() {
     return (
         <main className={styles.page}>
@@ -41,6 +48,17 @@ export default function HomePage() {
                 <div><b>01</b><span>Find overseas buyers</span></div>
                 <div><b>02</b><span>Connect with Indian suppliers</span></div>
                 <div><b>03</b><span>Coordinate export requirements</span></div>
+            </section>
+
+            <section className={styles.section} id="trade-directory">
+                <div className={styles.sectionHeading}>
+                    <div><span className={styles.eyebrow}>TRADE KNOWLEDGE & OFFICIAL RESOURCES</span><h2>Find useful trade resources in one directory.</h2><p>Explore curated links to customs portals, import-export authorities, tariff information, product-compliance agencies and ports. Select a country and search by keyword or category.</p></div>
+                    <Link href="/global-trade-directory" className={styles.inlineLink}>Open Trade Directory →</Link>
+                </div>
+                <div className={styles.serviceGrid}>
+                    {directoryHighlights.map(item => <article className={styles.serviceCard} key={item.number}><span className={styles.serviceNumber}>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+                </div>
+                <p className={styles.sectionNote}>The directory includes official resources for India, the United States, China, Malaysia, UAE, Singapore and other markets. Always verify current requirements with the relevant authority.</p>
             </section>
 
             <section className={styles.section} id="export-solutions">
