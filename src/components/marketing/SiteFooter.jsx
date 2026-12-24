@@ -18,9 +18,11 @@ export default function SiteFooter() {
                 <div className="footerBrand">
                     <Link href="/" className="footerLogo"><span>Lynk</span><b>Today</b></Link>
                     <p>Helping Indian businesses explore global markets through export sourcing, buyer connections and trade logistics coordination.</p>
-                    <a href="mailto:lynktodayinfo@gmail.com">lynktodayinfo@gmail.com</a>
-                    <a href="tel:+916369223136">+91 63692 23136</a>
-                    <a href="https://wa.me/916369223136?text=Hi%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+                    <div className="footerContactLinks">
+                        <a href="mailto:lynktodayinfo@gmail.com">lynktodayinfo@gmail.com</a>
+                        <a href="tel:+916369223136">+91 63692 23136</a>
+                        <a href="https://wa.me/916369223136?text=Hi%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+                    </div>
                 </div>
                 <div className="footerColumn">
                     <h3>Explore LynkToday</h3>
