@@ -25,6 +25,7 @@ export default function ExportSolutionsPage() {
             <h1>Find the right international buyers for your products.</h1>
             <p>LynkToday helps Indian manufacturers and suppliers explore overseas markets, identify potential buyers and coordinate export business opportunities.</p>
             <div className={styles.detailActions}><Link href="#export-enquiry" className={styles.primaryButton}>Discuss your export goals →</Link></div>
+            <p className={styles.sectionNote}>Prefer WhatsApp? <a href="https://wa.me/916369223136?text=Hi%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener noreferrer">Message us at +91 63692 23136</a>.</p>
         </section>
         <section className={styles.detailBody}>
             <div><h2>Build your export opportunities with a clear process.</h2><p>Finding overseas customers takes more than listing a product online. It requires understanding the product, identifying suitable markets, researching potential buyers and following up with relevant commercial information.</p><p>We work with manufacturers to understand their products, capacity, specifications, certifications and target markets before researching and coordinating relevant buyer introductions.</p><div className={styles.detailCallout}>We facilitate sourcing and business introductions. Buyer interest, orders, pricing and market access are not guaranteed; each opportunity depends on product fit and buyer requirements.</div></div>

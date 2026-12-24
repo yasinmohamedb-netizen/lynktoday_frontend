@@ -13,6 +13,7 @@ export default function ClientLayout({ children }) {
                 <div className={styles.mainContentFrame}>{children}</div>
             </div>
             <SiteFooter />
+            <a className="whatsappFloat" href="https://wa.me/916369223136?text=Hi%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener noreferrer" aria-label="Chat with LynkToday on WhatsApp">◉ <span>WhatsApp</span></a>
         </AuthModalProvider>
     );
 }
