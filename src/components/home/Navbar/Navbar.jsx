@@ -37,6 +37,7 @@ export default function Navbar() {
                         </Link>
                     ))}
                     <Link href="/contact" onClick={() => setMenuOpen(false)} className={styles.quoteButton}>Discuss Export <span aria-hidden="true">↗</span></Link>
+                    <a href="https://wa.me/916369223136?text=Hi%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className={styles.quoteButton}>WhatsApp</a>
                 </nav>
             </div>
         </header>
