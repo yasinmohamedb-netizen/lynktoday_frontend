@@ -30,6 +30,7 @@ export default function HomePage() {
                         <div className={styles.actions}>
                             <Link href="/export-solutions" className={styles.primaryButton}>Explore export solutions <span>→</span></Link>
                             <Link href="/contact" className={styles.secondaryButton}>Talk to our trade team ↗</Link>
+                            <a href="https://wa.me/916369223136?text=Hi%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener noreferrer" className={styles.secondaryButton}>WhatsApp: +91 63692 23136 ↗</a>
                         </div>
                         <div className={styles.heroNote}><span>EXPORT-LED APPROACH</span><i /> <span>INDIA-FOCUSED SOURCING</span><i /> <span>TRADE & LOGISTICS COORDINATION</span></div>
                     </div>
@@ -100,7 +101,8 @@ export default function HomePage() {
 
             <section className={styles.finalCta}>
                 <div><span className={styles.eyebrow}>LET'S DISCUSS YOUR NEXT TRADE OPPORTUNITY</span><h2>Have a product to export or a sourcing requirement?</h2><p>Tell us what you need. Our team will review your enquiry and get in touch.</p></div>
-                <div className={styles.finalActions}><Link href="/contact" className={styles.lightButton}>Contact LynkToday →</Link><a href="mailto:lynktodayinfo@gmail.com">lynktodayinfo@gmail.com</a></div>
+                <div className={styles.finalActions}><Link href="/contact" className={styles.lightButton}>Contact LynkToday →</Link><a href="mailto:lynktodayinfo@gmail.com">lynktodayinfo@gmail.com</a>
+                    <a href="https://wa.me/916369223136?text=Hi%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener noreferrer">WhatsApp: +91 63692 23136 ↗</a></div>
             </section>
         </main>
     );
